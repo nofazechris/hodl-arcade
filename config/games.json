@@ -1,0 +1,26 @@
+{
+  "mame_tag": "mame0289",
+  "note": "Build list only. It holds no game files. A game may be shown to players only after its ROM files are supplied and pass verification. Titles, years and makers are copied from MAME's driver entries; makers listed here are not a statement of who owns the rights today.",
+  "games": [
+    { "set": "dkong",    "title": "Donkey Kong (US set 1)",                    "year": 1981, "maker": "Nintendo of America",      "rotate": 270, "source": "src/mame/nintendo/dkong.cpp" },
+    { "set": "pacman",   "title": "Pac-Man (Midway)",                          "year": 1980, "maker": "Namco (Midway license)",   "rotate": 90,  "source": "src/mame/pacman/pacman.cpp", "parent": "puckman" },
+    { "set": "galaga",   "title": "Galaga (Namco rev. B)",                     "year": 1981, "maker": "Namco",                    "rotate": 90,  "source": "src/mame/namco/galaga.cpp" },
+    { "set": "invaders", "title": "Space Invaders / Space Invaders M",         "year": 1978, "maker": "Taito / Midway",           "rotate": 270, "source": "src/mame/midw8080/mw8080bw.cpp" },
+    { "set": "frogger",  "title": "Frogger",                                   "year": 1981, "maker": "Konami",                   "rotate": 90,  "source": "src/mame/galaxian/galaxian.cpp" },
+    { "set": "digdug",   "title": "Dig Dug (rev 2)",                           "year": 1982, "maker": "Namco",                    "rotate": 90,  "source": "src/mame/namco/galaga.cpp" },
+    { "set": "galaxian", "title": "Galaxian (Namco set 1)",                    "year": 1979, "maker": "Namco",                    "rotate": 90,  "source": "src/mame/galaxian/galaxian.cpp" },
+    { "set": "qbert",    "title": "Q*bert (US set 1)",                         "year": 1982, "maker": "Gottlieb",                 "rotate": 270, "source": "src/mame/gottlieb/gottlieb.cpp" },
+    { "set": "btime",    "title": "Burger Time (Data East set 1)",             "year": 1982, "maker": "Data East Corporation",    "rotate": 270, "source": "src/mame/dataeast/btime.cpp" },
+    { "set": "joust",    "title": "Joust (Green label)",                       "year": 1982, "maker": "Williams",                 "rotate": 0,   "source": "src/mame/williams/williams.cpp" },
+    { "set": "defender", "title": "Defender (Red label)",                      "year": 1980, "maker": "Williams",                 "rotate": 0,   "source": "src/mame/williams/williams.cpp" },
+    { "set": "centiped", "title": "Centipede (revision 4)",                    "year": 1980, "maker": "Atari",                    "rotate": 270, "source": "src/mame/atari/centiped.cpp" },
+    { "set": "asteroid", "title": "Asteroids (rev 4)",                         "year": 1979, "maker": "Atari",                    "rotate": 0,   "source": "src/mame/atari/asteroid.cpp" },
+    { "set": "missile",  "title": "Missile Command (rev 3, A035467-02/04 PCBs)", "year": 1980, "maker": "Atari",                  "rotate": 0,   "source": "src/mame/atari/missile.cpp" },
+    { "set": "rallyx",   "title": "Rally-X (32k Ver.?)",                       "year": 1980, "maker": "Namco",                    "rotate": 0,   "source": "src/mame/namco/rallyx.cpp" },
+    { "set": "mappy",    "title": "Mappy (US)",                                "year": 1983, "maker": "Namco",                    "rotate": 90,  "source": "src/mame/namco/mappy.cpp" },
+    { "set": "bombjack", "title": "Bomb Jack",                                 "year": 1984, "maker": "Tehkan",                   "rotate": 90,  "source": "src/mame/tecmo/bombjack.cpp" },
+    { "set": "1942",     "title": "1942 (Revision B)",                         "year": 1984, "maker": "Capcom",                   "rotate": 270, "source": "src/mame/capcom/1942.cpp" },
+    { "set": "trackfld", "title": "Track & Field",                             "year": 1983, "maker": "Konami",                   "rotate": 0,   "source": "src/mame/konami/trackfld.cpp" },
+    { "set": "atetris",  "title": "Tetris (set 1)",                            "year": 1988, "maker": "Atari Games",              "rotate": 0,   "source": "src/mame/atari/atetris.cpp" }
+  ]
+}

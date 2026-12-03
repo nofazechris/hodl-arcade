@@ -1,0 +1,19 @@
+# Game files never go into this repository.
+roms/
+*.zip
+*.7z
+*.chd
+
+# Downloaded emulator source and build output.
+mame/
+build/
+__pycache__/
+
+# Settings and saves MAME writes when run from this folder.
+cfg/
+nvram/
+snap/
+inp/
+sta/
+diff/
+dist/

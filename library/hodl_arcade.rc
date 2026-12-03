@@ -1,0 +1,3 @@
+// license:BSD-3-Clause
+// 2 is the manifest slot Windows reads for a DLL's own dependencies; 24 is RT_MANIFEST.
+2 24 "hodl_arcade.manifest"
