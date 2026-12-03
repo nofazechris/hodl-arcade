@@ -142,7 +142,15 @@ python tools/play_test.py mame/hodltest.exe  # needs robby.zip
 Double-click `Play-Free-Games.bat`. Its menu lists only the games whose files are in `roms/`.
 Keys: 5 coin, 1 start, arrows move, left Ctrl and left Alt buttons, Esc back.
 
-All 19 start on blank files. Only Robby Roto has been played with its real files.
+With their real files (3 December 2026), the emulator accepts all 19 and each was run
+automatically, with screenshots looked at. 18 reached their title or game screens. Top Gunner
+stopped at its first-time setup screens. This is not the same as someone playing them.
+
+- First start only: Victory shows "CMOS RAM RESET" (press a button). Top Gunner reports a
+  failure, then asks you to move the controls to calibrate them. FAX takes a few minutes to start.
+- Car Polo has no sound (not emulated). Circus, Crash, Gridlee, Rip Cord, Robot Bowl, Side Trak,
+  Spectar and Targ use separate sound sample files, which we do not have, so some sounds are
+  missing or imperfect. Looping's sound is imperfect.
 
 ## Licenses
 
