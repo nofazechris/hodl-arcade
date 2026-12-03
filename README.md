@@ -152,21 +152,7 @@ stopped at its first-time setup screens. This is not the same as someone playing
   Spectar and Targ use separate sound sample files, which we do not have, so some sounds are
   missing or imperfect. Looping's sound is imperfect.
 
-## Licenses
 
-This screening was done by reading file headers and license files. It is not legal advice.
-
-- Seven GPL or LGPL files are still read by the compiler. The check confirms their code is left
-  out of the program. Two more are allowed because another license is offered (MIT) or only the
-  license text is shown. See `exceptions` in `config/reviewed.json`.
-- The license check reads everything compiled in `mame/build`, including the test program's files.
-- Not covered: the compiler's own runtime libraries that are joined into the program.
-- Shipping needs the copyright and license notices of MAME and its libraries included with the
-  game (for example, libjpeg requires a credit). `THIRD_PARTY_NOTICES.txt` holds them; run
-  `python tools/notices.py` again after any change to what is built.
-- `python tools/package.py` collects what the game team gets into `dist/`.
-- "MAME" is a registered trademark. Do not use the name or logo for the arcade without permission.
-  The program still shows it on its own screens.
 
 ## Next
 
