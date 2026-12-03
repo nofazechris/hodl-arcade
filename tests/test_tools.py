@@ -101,11 +101,18 @@ class GameListTests(unittest.TestCase):
         for source in sources:
             self.assertEqual(command.count(source), 1)
 
-    def test_the_test_game_only_goes_into_the_separate_test_program(self):
+    def test_free_games_only_go_into_the_separate_test_program(self):
+        free = build_command.load_free_games()
+        self.assertEqual(len({g["set"] for g in free}), 19)
+        self.assertFalse({g["set"] for g in free} & {g["set"] for g in self.games})
         normal = build_command.build_command(self.games)
         test = build_command.build_command(self.games, test=True)
-        self.assertNotIn(build_command.TEST_SOURCE, normal)
-        self.assertIn(build_command.TEST_SOURCE, test)
+        # Williams hardware is shared with Joust and Defender; the rest must stay out.
+        only_free = set(build_command.source_files(free)) - set(build_command.source_files(self.games))
+        self.assertIn("src/mame/bally/astrocde.cpp", only_free)
+        for source in only_free:
+            self.assertNotIn(source, normal)
+            self.assertIn(source, test)
         self.assertIn("SUBTARGET=hodltest ", test)
 
 

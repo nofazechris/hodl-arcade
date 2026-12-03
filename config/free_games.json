@@ -1,0 +1,24 @@
+{
+  "comment": "Free for NON-COMMERCIAL use only (mamedev.org/roms). Private demo build, never shipped. See FREE-GAMES-NOTICE.md.",
+  "games": [
+    {"set": "circus", "title": "Circus", "year": 1977, "maker": "Exidy / Taito", "source": "src/mame/exidy/circus.cpp"},
+    {"set": "robotbwl", "title": "Robot Bowl", "year": 1977, "maker": "Exidy", "source": "src/mame/exidy/circus.cpp"},
+    {"set": "carpolo", "title": "Car Polo", "year": 1977, "maker": "Exidy", "source": "src/mame/exidy/carpolo.cpp"},
+    {"set": "sidetrac", "title": "Side Trak", "year": 1979, "maker": "Exidy", "source": "src/mame/exidy/exidy.cpp"},
+    {"set": "ripcord", "title": "Rip Cord", "year": 1979, "maker": "Exidy", "source": "src/mame/exidy/circus.cpp"},
+    {"set": "fireone", "title": "Fire One", "year": 1979, "maker": "Exidy", "source": "src/mame/exidy/starfire.cpp"},
+    {"set": "crash", "title": "Crash", "year": 1979, "maker": "Exidy", "source": "src/mame/exidy/circus.cpp"},
+    {"set": "starfire", "title": "Star Fire", "year": 1979, "maker": "Exidy", "source": "src/mame/exidy/starfire.cpp"},
+    {"set": "targ", "title": "Targ", "year": 1980, "maker": "Exidy", "source": "src/mame/exidy/exidy.cpp"},
+    {"set": "spectar", "title": "Spectar", "year": 1980, "maker": "Exidy", "source": "src/mame/exidy/exidy.cpp"},
+    {"set": "robby", "title": "The Adventures of Robby Roto!", "year": 1981, "maker": "Dave Nutting Associates / Bally Midway", "source": "src/mame/bally/astrocde.cpp"},
+    {"set": "hardhat", "title": "Hard Hat", "year": 1982, "maker": "Exidy", "source": "src/mame/exidy/exidy.cpp"},
+    {"set": "victory", "title": "Victory", "year": 1982, "maker": "Exidy", "source": "src/mame/exidy/victory.cpp"},
+    {"set": "teetert", "title": "Teeter Torture", "year": 1982, "maker": "Exidy", "source": "src/mame/exidy/exidy.cpp"},
+    {"set": "looping", "title": "Looping", "year": 1982, "maker": "Video Games GmbH", "source": "src/mame/videogames/looping.cpp"},
+    {"set": "gridlee", "title": "Gridlee", "year": 1983, "maker": "Videa", "source": "src/mame/bally/gridlee.cpp"},
+    {"set": "fax", "title": "FAX", "year": 1983, "maker": "Exidy", "source": "src/mame/exidy/exidy.cpp"},
+    {"set": "alienar", "title": "Alien Arena", "year": 1985, "maker": "Duncan Brown", "source": "src/mame/williams/williams.cpp"},
+    {"set": "topgunnr", "title": "Top Gunner", "year": 1986, "maker": "Exidy", "source": "src/mame/exidy/vertigo.cpp"}
+  ]
+}

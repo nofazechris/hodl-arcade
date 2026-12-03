@@ -7,6 +7,8 @@ Games for the arcade cabinets in HODL. The game team connects them to the cabine
    That is true whoever connects the emulator to the game.
 2. **Vault Run** (working name), our own maze game, which needs no ROM files
    (`games/vaultrun/`).
+3. **Three small games converted from ABA Games** (Accel B, Ant Lion, Balloon), free under the
+   MIT License (`games/aba/`).
 
 Which games to license, and why we do not copy them: [GAMES-AND-LICENSES.md](GAMES-AND-LICENSES.md).
 
@@ -22,6 +24,30 @@ checks and packs a zip in `dist/`. Enter starts, arrows move, Esc quits.
 The game is `vaultrun.h` and `vaultrun.cpp`, plain C++ with no dependencies: `tick()` 60 times a
 second with the same control bits as the emulator, then show a 224x288 picture on a 3:4 screen
 and play 48 kHz stereo sound. It has not been tried inside Unreal.
+
+## Three ABA Games conversions
+
+```
+python games/aba/build.py
+```
+
+Makes `build/aba/ThreeGames.exe`, runs the checks and packs a zip in `dist/`. 1, 2, 3 choose a
+game, Space is the button, arrows or the mouse steer, Esc goes back.
+
+Accel B, Ant Lion and Balloon are converted from
+[crisp-game-lib-games](https://github.com/abagames/crisp-game-lib-games) by ABA Games, under the
+MIT License. Whoever ships them must include `games/aba/LICENSE-ABA-GAMES.txt`.
+
+For the cabinets: `aba::create(0, seed)` (0 to 2), then `tick(buttons)` 60 times a second with the
+same control bits as the emulator (button 1, button 2 or start 1 is the action; the joystick steers
+Balloon, and `tick` also takes trackball movement). Pictures have **square pixels**: 200x100 for
+Accel B, 100x100 for the other two, scaled by whole numbers without smoothing. Sound is 48 kHz
+stereo.
+
+Different from the originals: no background music, new simple sound effects, our own lettering,
+title screens and particles, no replay on the title screen, different random layouts, and a small
+dot that shows where the wind is in Balloon. They have not been tried inside Unreal, and nobody has
+played them by hand or listened to them.
 
 # The emulator library
 
@@ -101,20 +127,22 @@ python -m unittest discover -s tests -v
 
 The smoke test uses files of zero bytes. It shows each machine starts, not that a game plays.
 
-## Playing the free test game
+## Private demo with the free games
 
-Robby Roto was made available for free, **non-commercial** use
-(<https://www.mamedev.org/roms/robby/>). It is for private testing only: never commit it, send it
-on or ship it. Put `robby.zip` in `roms/` (ignored by git), then build and test the separate
-program:
+19 games from [mamedev.org's free list](https://www.mamedev.org/roms/) (`config/free_games.json`).
+They are copyrighted and free for **non-commercial** use only: read
+[FREE-GAMES-NOTICE.md](FREE-GAMES-NOTICE.md). Never commit the game files, send them on or ship
+them. Download them into `roms/` (ignored by git), then build the separate program:
 
 ```
 bash tools/build.sh --test NOWERROR=1        # in an MSYS2 UCRT64 shell
-python tools/play_test.py mame/hodltest.exe
+python tools/play_test.py mame/hodltest.exe  # needs robby.zip
 ```
 
-To play it in a window: `mame/hodltest.exe robby -rompath roms -window`.
-Keys: 5 coin, 1 start, arrows move, left Ctrl button, Esc quit.
+Double-click `Play-Free-Games.bat`. Its menu lists only the games whose files are in `roms/`.
+Keys: 5 coin, 1 start, arrows move, left Ctrl and left Alt buttons, Esc back.
+
+All 19 start on blank files. Only Robby Roto has been played with its real files.
 
 ## Licenses
 

@@ -47,6 +47,27 @@ The ranking is a judgement, not a promise. Nobody has been contacted and no pric
 A licence has to cover use of the ROM files **inside another game**, on your platforms, and say
 whether tokens or payments are allowed.
 
+## Games with a free license
+
+**Old arcade originals:** none was found that may be used in a commercial game.
+
+- [MAME's free list](https://www.mamedev.org/roms/) has 28 games (15 by Exidy, 8 by Video Klein,
+  and Robby Roto, Super Tank, Looping, Gridlee, Alien Arena). They are for **non-commercial use
+  only**, and the page says putting them with software or in a cabinet needs the owners'
+  permission. So they cannot go in HODL without a separate agreement.
+- Two owners to ask, if wanted: [Robby Roto](https://www.mamedev.org/roms/robby/) was released by
+  Jamie Fenton; [Gridlee](https://www.mamedev.org/roms/gridlee/) by Videa's three founders.
+
+**Modern arcade-style games:** [crisp-game-lib-games](https://github.com/abagames/crisp-game-lib-games)
+by ABA Games is under the MIT license, which allows commercial use if the copyright notice goes
+with it. It holds about 100 or more very small games (for example Balloon, Catapult, Bomb Up).
+
+- They are not classics, and they are simpler than the 20 on the list.
+- They are JavaScript web games. None has been tried here; each would need converting to run on
+  a cabinet.
+- Check each one picked for resemblance to a known game. The license says nothing separate about
+  sounds and music.
+
 ## Our own first game: Vault Run (working name)
 
 A maze game built for HODL's theme, with its own rules and art (`games/vaultrun/`):

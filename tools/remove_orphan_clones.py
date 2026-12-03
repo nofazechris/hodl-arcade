@@ -4,9 +4,10 @@ Some driver files also describe conversions of games from other files (for examp
 "Hero" conversion that runs on Donkey Kong hardware). In a cut-down build the original is
 missing, MAME's self-check fails, and games from the same file refuse to start.
 
-Usage:  python tools/remove_orphan_clones.py [MAME_DIR]     (default: ./mame)
+Usage:  python tools/remove_orphan_clones.py [MAME_DIR] [--test]     (default: ./mame)
 
-Reads the driver files named in config/games.json. Safe to run twice.
+Reads the driver files named in config/games.json, and with --test also those in
+config/free_games.json. Safe to run twice.
 """
 
 import re
@@ -86,9 +87,12 @@ def patch(mame_dir, sources):
 
 
 if __name__ == "__main__":
+    arguments = [a for a in sys.argv[1:] if a != "--test"]
     games = build_command.load_games()
+    if "--test" in sys.argv[1:]:
+        games += build_command.load_free_games()
     try:
-        orphans = patch(sys.argv[1] if len(sys.argv) > 1 else "mame", build_command.source_files(games))
+        orphans = patch(arguments[0] if arguments else "mame", build_command.source_files(games))
     except (ValueError, OSError) as error:
         sys.exit(f"Nothing was changed: {error}")
     wanted = orphans & {game["set"] for game in games}

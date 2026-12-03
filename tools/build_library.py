@@ -3,7 +3,7 @@
 Run from an MSYS2 UCRT64 shell after tools/build.sh:
 
     python tools/build_library.py            build/lib/hodl_arcade.dll   (the 20 games)
-    python tools/build_library.py --test     build/lib/hodl_arcade_test.dll (adds Robby Roto)
+    python tools/build_library.py --test     build/lib/hodl_arcade_test.dll (adds the free games)
 
 It compiles library/hodl_arcade.cpp with the same settings MAME was built with, then links
 it with MAME's libraries as listed in MAME's own makefile.
@@ -20,8 +20,6 @@ from pathlib import Path
 import build_command
 
 ROOT = Path(__file__).resolve().parent.parent
-TEST_GAME = {"set": "robby", "title": "The Adventures of Robby Roto!", "maker": "Dave Nutting Associates / Bally Midway",
-             "year": 1981}
 
 
 def c_string(text):
@@ -60,7 +58,7 @@ def run(command, cwd):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--test", action="store_true", help="build the private test library with Robby Roto")
+    parser.add_argument("--test", action="store_true", help="build the private test library with the free games")
     parser.add_argument("--mame", default=str(ROOT / "mame"))
     args = parser.parse_args(argv)
 
@@ -76,7 +74,7 @@ def main(argv=None):
     out = ROOT / "build" / "lib"
     work = out / f"{name}.obj"
     work.mkdir(parents=True, exist_ok=True)
-    games = build_command.load_games() + ([TEST_GAME] if args.test else [])
+    games = build_command.load_games() + (build_command.load_free_games() if args.test else [])
     (work / "hodl_games.inc").write_text(games_include(games), encoding="utf-8")
 
     flags = expand(settings["ALL_CXXFLAGS"] if "ALL_CXXFLAGS" in settings else "", settings)
